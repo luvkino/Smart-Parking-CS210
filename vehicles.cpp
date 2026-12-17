@@ -5,7 +5,8 @@
 
 using namespace std;
 
-// البحث عن رقم خانة المركبة في المصفوفة
+// Find vehicle index in array by plate number (-1 if not found)
+// البحث عن رقم خانة المركبة في المصفوفة (-1 إذا لم توجد)
 int findVehicleIndex(Vehicle vehicles[], int vehicleCount, string plate) {
     for (int i = 0; i < vehicleCount; i++) {
         if (vehicles[i].plateNumber == plate) return i;
@@ -13,7 +14,8 @@ int findVehicleIndex(Vehicle vehicles[], int vehicleCount, string plate) {
     return -1;
 }
 
-// إضافة مركبة جديدة مع منع تكرار اللوحة
+// Add a new vehicle and prevent duplicate plate numbers
+// إضافة مركبة جديدة مع منع تكرار رقم اللوحة
 void addVehicle(Vehicle vehicles[], int& vehicleCount) {
     if (vehicleCount >= MAX_VEHICLES) {
         cout << "Storage is full.\n";
@@ -37,6 +39,7 @@ void addVehicle(Vehicle vehicles[], int& vehicleCount) {
     cout << "Vehicle added.\n";
 }
 
+// Update an existing vehicle's information
 // تعديل بيانات مركبة موجودة
 void updateVehicle(Vehicle vehicles[], int vehicleCount) {
     string plate = readNonEmptyString("Enter plate to update: ");
@@ -55,6 +58,7 @@ void updateVehicle(Vehicle vehicles[], int vehicleCount) {
     cout << "Vehicle updated.\n";
 }
 
+// Delete a vehicle (blocked if it has an Active or Assigned session)
 // حذف مركبة (ممنوع إذا كانت في جلسة Active أو Assigned)
 void deleteVehicle(Vehicle vehicles[], int& vehicleCount, ParkingSession sessions[], int sessionCount) {
     string plate = readNonEmptyString("Enter plate to delete: ");
@@ -63,6 +67,8 @@ void deleteVehicle(Vehicle vehicles[], int& vehicleCount, ParkingSession session
         cout << "Vehicle not found.\n";
         return;
     }
+    // Check if the vehicle is linked to an active or assigned session
+    // التحقق مما إذا كانت المركبة مرتبطة بجلسة نشطة أو محجوزة
     for (int i = 0; i < sessionCount; i++) {
         if (sessions[i].plateNumber == plate &&
            (sessions[i].status == "Active" || sessions[i].status == "Assigned")) {
@@ -79,6 +85,7 @@ void deleteVehicle(Vehicle vehicles[], int& vehicleCount, ParkingSession session
     cout << "Vehicle deleted.\n";
 }
 
+// Display all registered vehicles
 // عرض جميع المركبات المسجلة
 void showAllVehicles(Vehicle vehicles[], int vehicleCount) {
     if (vehicleCount == 0) {
@@ -93,7 +100,8 @@ void showAllVehicles(Vehicle vehicles[], int vehicleCount) {
     }
 }
 
-// قراءة المركبات من ملف vehicles.txt
+// Load vehicles from vehicles.txt using '|' delimiter
+// قراءة المركبات من ملف vehicles.txt باستخدام الفاصل |
 void loadVehicles(Vehicle vehicles[], int& vehicleCount) {
     ifstream file("vehicles.txt");
     if (!file.is_open()) return;
@@ -108,7 +116,8 @@ void loadVehicles(Vehicle vehicles[], int& vehicleCount) {
     file.close();
 }
 
-// حفظ المركبات في ملف vehicles.txt
+// Save all vehicles to vehicles.txt using '|' delimiter
+// حفظ جميع المركبات في ملف vehicles.txt باستخدام الفاصل |
 void saveVehicles(Vehicle vehicles[], int vehicleCount) {
     ofstream file("vehicles.txt");
     for (int i = 0; i < vehicleCount; i++) {

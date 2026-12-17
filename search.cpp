@@ -5,12 +5,14 @@
 
 using namespace std;
 
+// Helper function to print a single vehicle
 // دالة مساعدة لطباعة مركبة واحدة
 void printVehicle(Vehicle v) {
     cout << "Plate: " << v.plateNumber << " | Type: " << v.type
          << " | Owner: " << v.ownerName << " | Phone: " << v.phone << "\n";
 }
 
+// Helper function to print a single parking session
 // دالة مساعدة لطباعة جلسة واحدة
 void printSession(ParkingSession s) {
     cout << "ID: " << s.sessionId << " | Plate: " << s.plateNumber
@@ -18,6 +20,7 @@ void printSession(ParkingSession s) {
          << " | Fee: " << s.fee << "\n";
 }
 
+// Search for a vehicle by plate number
 // البحث عن مركبة برقم اللوحة
 void searchVehicleByPlate(Vehicle vehicles[], int vehicleCount) {
     string plate = readNonEmptyString("Enter plate: ");
@@ -26,6 +29,7 @@ void searchVehicleByPlate(Vehicle vehicles[], int vehicleCount) {
     else cout << "Vehicle not found.\n";
 }
 
+// Search for vehicles by owner name
 // البحث عن مركبات باسم المالك
 void searchVehicleByOwner(Vehicle vehicles[], int vehicleCount) {
     string owner = readNonEmptyString("Enter owner name: ");
@@ -39,6 +43,7 @@ void searchVehicleByOwner(Vehicle vehicles[], int vehicleCount) {
     if (!found) cout << "No vehicles found.\n";
 }
 
+// Search for parking sessions by plate number
 // البحث عن جلسات الوقوف برقم اللوحة
 void searchSessionsByPlate(ParkingSession sessions[], int sessionCount) {
     string plate = readNonEmptyString("Enter plate: ");
@@ -52,6 +57,7 @@ void searchSessionsByPlate(ParkingSession sessions[], int sessionCount) {
     if (!found) cout << "No sessions found.\n";
 }
 
+// Search for a parking session by session ID
 // البحث عن جلسة برقم الجلسة
 void searchSessionById(ParkingSession sessions[], int sessionCount) {
     int id = readInt("Enter session ID: ", 1, 999999);
@@ -64,6 +70,7 @@ void searchSessionById(ParkingSession sessions[], int sessionCount) {
     cout << "Session not found.\n";
 }
 
+// Search for parking sessions by space number
 // البحث عن جلسات برقم الموقف
 void searchSessionsBySpace(ParkingSession sessions[], int sessionCount) {
     int space = readInt("Enter space number: ", 1, MAX_SPACES);
@@ -77,6 +84,7 @@ void searchSessionsBySpace(ParkingSession sessions[], int sessionCount) {
     if (!found) cout << "No sessions found.\n";
 }
 
+// Display the search sub-menu
 // قائمة البحث الفرعية
 void showSearchMenu(Vehicle vehicles[], int vehicleCount, ParkingSession sessions[], int sessionCount) {
     while (true) {

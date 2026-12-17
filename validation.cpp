@@ -4,7 +4,8 @@
 
 using namespace std;
 
-// قراءة رقم صحيح ضمن مدى محدد ومنع تعليق البرنامج عند إدخال حروف
+// Read a valid integer within [min, max] and prevent crashes on invalid input
+// قراءة رقم صحيح ضمن مدى محدد ومنع تعليق البرنامج عند إدخال حروف أو أرقام خارج النطاق
 int readInt(string prompt, int min, int max) {
     string input;
     while (true) {
@@ -32,6 +33,8 @@ int readInt(string prompt, int min, int max) {
             continue;
         }
 
+        // Convert string to int and catch overflow errors
+        // تحويل النص إلى رقم صحيح والتقاط خطأ تجاوز السعة
         try {
             int value = stoi(input);
             if (value >= min && value <= max) {
@@ -44,6 +47,7 @@ int readInt(string prompt, int min, int max) {
     }
 }
 
+// Read a valid decimal number within [min, max]
 // قراءة رقم عشري ضمن مدى محدد
 double readDouble(string prompt, double min, double max) {
     string input;
@@ -79,6 +83,8 @@ double readDouble(string prompt, double min, double max) {
             continue;
         }
 
+        // Convert string to double and catch overflow errors
+        // تحويل النص إلى رقم عشري والتقاط خطأ تجاوز السعة
         try {
             double value = stod(input);
             if (value >= min && value <= max) {
@@ -91,6 +97,7 @@ double readDouble(string prompt, double min, double max) {
     }
 }
 
+// Read a non-empty string and block '|' to protect file storage format
 // قراءة نص غير فارغ مع منع رمز | حتى لا يخرب حفظ الملفات
 string readNonEmptyString(string prompt) {
     string input;
@@ -116,6 +123,7 @@ string readNonEmptyString(string prompt) {
     }
 }
 
+// Ask user for yes/no confirmation
 // سؤال تأكيد (نعم أو لا)
 bool readYesNo(string prompt) {
     while (true) {
@@ -126,13 +134,15 @@ bool readYesNo(string prompt) {
     }
 }
 
-// التحقق من صيغة اللوحة (بين 3 و 10 خانات)
+// Validate plate format (3 to 10 characters and no '|')
+// التحقق من صيغة اللوحة (بين 3 و 10 خانات وبدون رمز |)
 bool isValidPlate(string plate) {
     if (plate.length() < 3 || plate.length() > 10) return false;
     if (plate.find('|') != string::npos) return false;
     return true;
 }
 
+// Validate phone number (exactly 10 digits)
 // التحقق من رقم الجوال (10 أرقام فقط)
 bool isValidPhone(string phone) {
     if (phone.length() != 10) return false;
@@ -142,6 +152,7 @@ bool isValidPhone(string phone) {
     return true;
 }
 
+// Select vehicle type by number to keep naming consistent across the system
 // اختيار نوع المركبة برقم لضمان تطابق الاسم في كل النظام
 string readVehicleType() {
     cout << "Select Vehicle Type:\n";
