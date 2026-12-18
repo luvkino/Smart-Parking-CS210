@@ -10,6 +10,8 @@ using namespace std;
 
 double calculateFee(ParkingSession s, string vehicleType);
 void printReceipt(ParkingSession s, string vehicleType);
+double getDiscountPercent(string userType);
+double calculateFeeForUser(ParkingSession s, string vehicleType, string userType);
 void showRates();
 void showRevenueSummary(ParkingSession sessions[], int sCount);
 

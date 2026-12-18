@@ -332,10 +332,12 @@ void recordExit(ParkingSession sessions[], int sCount, Vehicle vehicles[], int v
     }
 
     sessions[index].exitTime = exitTime;
-    sessions[index].fee = calculateFee(sessions[index], vehicles[vehicleIndex].type);
+    sessions[index].fee = calculateFeeForUser(sessions[index], vehicles[vehicleIndex].type, vehicles[vehicleIndex].userType);
     sessions[index].status = "Completed";
 
     printReceipt(sessions[index], vehicles[vehicleIndex].type);
+    cout << "User category: " << vehicles[vehicleIndex].userType
+         << " (discount " << (int)getDiscountPercent(vehicles[vehicleIndex].userType) << "%)\n";
 
     cout << "Use 'Release space' to make space " << sessions[index].spaceNumber
          << " available again.\n";

@@ -19,7 +19,9 @@ struct Vehicle {
     string plateNumber;
     string type;   // Motorcycle / Car / Truck
     string ownerName;
+    string ownerId;   // Student / university ID (digits)
     string phone;
+    string userType; // Student / Staff / Visitor
 };
 
 struct ParkingSession {

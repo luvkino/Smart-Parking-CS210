@@ -258,6 +258,94 @@ void showAvailableSpaces(ParkingSpace spaces[], int count) {
     }
 }
 
+// Show the occupied spaces (and how many are reserved) (Ziyed)
+// عرض المواقف المشغولة (وعدد المواقف المحجوزة)
+void showOccupiedSpaces(ParkingSpace spaces[], int count) {
+    cout << "\n--- Occupied Parking Spaces ---\n";
+
+    int occupied = 0;
+    int reserved = 0;
+    spacesPrintHeader();
+    for (int i = 0; i < count; i++) {
+        if (spaces[i].status == "Occupied") {
+            spacesPrintRow(spaces[i]);
+            occupied++;
+        } else if (spaces[i].status == "Reserved") {
+            reserved++;
+        }
+    }
+
+    if (occupied == 0) {
+        cout << "No occupied spaces.\n";
+    } else {
+        cout << "Total occupied: " << occupied << "\n";
+    }
+    cout << "(Reserved spaces waiting for entry: " << reserved << ")\n";
+}
+
+// Search for a parking space by number, floor, type or status (Ziyed)
+// البحث عن موقف برقمه أو الدور أو النوع أو الحالة
+void searchParkingSpace(ParkingSpace spaces[], int count) {
+    cout << "\n--- Search Parking Space ---\n";
+    cout << "1. By space number\n";
+    cout << "2. By floor\n";
+    cout << "3. By type\n";
+    cout << "4. By status\n";
+    int choice = readInt("Search by (1-4): ", 1, 4);
+
+    int number = 0;
+    int floorNo = 0;
+    string type = "";
+    string status = "";
+    if (choice == 1) {
+        number = readInt("Space number (1-100): ", 1, MAX_SPACE_NUMBER);
+    } else if (choice == 2) {
+        floorNo = readInt("Floor (0-20): ", 0, MAX_FLOOR);
+    } else if (choice == 3) {
+        type = spacesChooseType();
+    } else {
+        cout << "1. Available\n";
+        cout << "2. Reserved\n";
+        cout << "3. Occupied\n";
+        cout << "4. Maintenance\n";
+        int s = readInt("Status (1-4): ", 1, 4);
+        if (s == 1) {
+            status = "Available";
+        } else if (s == 2) {
+            status = "Reserved";
+        } else if (s == 3) {
+            status = "Occupied";
+        } else {
+            status = "Maintenance";
+        }
+    }
+
+    int found = 0;
+    spacesPrintHeader();
+    for (int i = 0; i < count; i++) {
+        bool match = false;
+        if (choice == 1 && spaces[i].spaceNumber == number) {
+            match = true;
+        } else if (choice == 2 && spaces[i].floor == floorNo) {
+            match = true;
+        } else if (choice == 3 && spaces[i].type == type) {
+            match = true;
+        } else if (choice == 4 && spaces[i].status == status) {
+            match = true;
+        }
+        if (match) {
+            spacesPrintRow(spaces[i]);
+            found++;
+        }
+    }
+
+    if (found == 0) {
+        cout << "No parking spaces found.\n";
+    } else {
+        cout << "Found: " << found << "\n";
+    }
+}
+
 // Show all parking spaces with a short summary (Ziyed)
 // عرض جميع المواقف مع ملخص بسيط
 void showAllSpaces(ParkingSpace spaces[], int count) {

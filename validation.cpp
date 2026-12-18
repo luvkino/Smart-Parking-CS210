@@ -1,6 +1,7 @@
 #include "validation.h"
 #include <iostream>
 #include <cctype>
+#include <cstdlib>
 
 using namespace std;
 
@@ -10,7 +11,7 @@ int readInt(string prompt, int min, int max) {
     string input;
     while (true) {
         cout << prompt;
-        getline(cin, input);
+        if (!getline(cin, input)) exit(0); // input ended / انتهى الإدخال
 
         if (input.empty()) {
             cout << "Invalid input. Please enter a number.\n";
@@ -33,17 +34,18 @@ int readInt(string prompt, int min, int max) {
             continue;
         }
 
-        // Convert string to int and catch overflow errors
-        // تحويل النص إلى رقم صحيح والتقاط خطأ تجاوز السعة
-        try {
-            int value = stoi(input);
-            if (value >= min && value <= max) {
-                return value;
-            }
-            cout << "Number must be between " << min << " and " << max << ".\n";
-        } catch (...) {
+        // Reject very long numbers so they cannot overflow int
+        // رفض الأرقام الطويلة جدًا حتى لا تتجاوز سعة int
+        if (input.length() - start > 9) {
             cout << "Number out of range.\n";
+            continue;
         }
+
+        int value = atoi(input.c_str());
+        if (value >= min && value <= max) {
+            return value;
+        }
+        cout << "Number must be between " << min << " and " << max << ".\n";
     }
 }
 
@@ -53,7 +55,7 @@ double readDouble(string prompt, double min, double max) {
     string input;
     while (true) {
         cout << prompt;
-        getline(cin, input);
+        if (!getline(cin, input)) exit(0); // input ended / انتهى الإدخال
 
         if (input.empty()) {
             cout << "Invalid input. Please enter a number.\n";
@@ -83,17 +85,18 @@ double readDouble(string prompt, double min, double max) {
             continue;
         }
 
-        // Convert string to double and catch overflow errors
-        // تحويل النص إلى رقم عشري والتقاط خطأ تجاوز السعة
-        try {
-            double value = stod(input);
-            if (value >= min && value <= max) {
-                return value;
-            }
-            cout << "Value must be between " << min << " and " << max << ".\n";
-        } catch (...) {
+        // Reject very long numbers so they stay in a safe range
+        // رفض الأرقام الطويلة جدًا للبقاء ضمن مدى آمن
+        if (input.length() > 15) {
             cout << "Value out of range.\n";
+            continue;
         }
+
+        double value = atof(input.c_str());
+        if (value >= min && value <= max) {
+            return value;
+        }
+        cout << "Value must be between " << min << " and " << max << ".\n";
     }
 }
 
@@ -103,7 +106,7 @@ string readNonEmptyString(string prompt) {
     string input;
     while (true) {
         cout << prompt;
-        getline(cin, input);
+        if (!getline(cin, input)) exit(0); // input ended / انتهى الإدخال
 
         bool hasChar = false;
         for (size_t i = 0; i < input.length(); i++) {
@@ -152,6 +155,16 @@ bool isValidPhone(string phone) {
     return true;
 }
 
+// Validate student / university ID (6 to 10 digits)
+// التحقق من الرقم الجامعي أو رقم الهوية (من 6 إلى 10 أرقام)
+bool isValidOwnerId(string id) {
+    if (id.length() < 6 || id.length() > 10) return false;
+    for (size_t i = 0; i < id.length(); i++) {
+        if (!isdigit(id[i])) return false;
+    }
+    return true;
+}
+
 // Select vehicle type by number to keep naming consistent across the system
 // اختيار نوع المركبة برقم لضمان تطابق الاسم في كل النظام
 string readVehicleType() {
@@ -164,4 +177,18 @@ string readVehicleType() {
     if (choice == 1) return "Motorcycle";
     if (choice == 2) return "Car";
     return "Truck";
+}
+
+// Select the user category by number: Student, Staff or Visitor
+// اختيار فئة المستخدم برقم: طالبة أو موظفة أو زائرة
+string readUserType() {
+    cout << "Select User Category:\n";
+    cout << "1. Student\n";
+    cout << "2. Staff\n";
+    cout << "3. Visitor\n";
+    int choice = readInt("Choice (1-3): ", 1, 3);
+
+    if (choice == 1) return "Student";
+    if (choice == 2) return "Staff";
+    return "Visitor";
 }

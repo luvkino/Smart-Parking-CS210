@@ -48,6 +48,26 @@ double calculateFee(ParkingSession s, string vehicleType)
     return fee;
 }
 
+// discount percent for each campus user category
+// نسبة الخصم لكل فئة مستخدم في الجامعة
+double getDiscountPercent(string userType)
+{
+    if (userType == "Student")
+        return 50;
+    if (userType == "Staff")
+        return 25;
+    return 0;   // Visitor pays the full price
+}
+
+// fee after the user category discount
+// الرسوم بعد خصم فئة المستخدم
+double calculateFeeForUser(ParkingSession s, string vehicleType, string userType)
+{
+    double fee = calculateFee(s, vehicleType);
+    double discount = getDiscountPercent(userType);
+    return fee - fee * discount / 100;
+}
+
 // prints the receipt of a session
 void printReceipt(ParkingSession s, string vehicleType)
 {
@@ -76,6 +96,7 @@ void showRates()
     cout << "Car: 5 SAR per hour" << endl;
     cout << "Truck: 10 SAR per hour" << endl;
     cout << "(rounded up to the hour, minimum 1 hour, max 50 SAR per day)" << endl;
+    cout << "Discount: Student 50%, Staff 25%, Visitor 0%" << endl;
 }
 
 // adds up the fees of all completed sessions

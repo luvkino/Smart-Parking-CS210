@@ -9,7 +9,8 @@ using namespace std;
 // دالة مساعدة لطباعة مركبة واحدة
 void printVehicle(Vehicle v) {
     cout << "Plate: " << v.plateNumber << " | Type: " << v.type
-         << " | Owner: " << v.ownerName << " | Phone: " << v.phone << "\n";
+         << " | User: " << v.userType
+         << " | Owner: " << v.ownerName << " | ID: " << v.ownerId << " | Phone: " << v.phone << "\n";
 }
 
 // Helper function to print a single parking session
@@ -36,6 +37,20 @@ void searchVehicleByOwner(Vehicle vehicles[], int vehicleCount) {
     bool found = false;
     for (int i = 0; i < vehicleCount; i++) {
         if (vehicles[i].ownerName == owner) {
+            printVehicle(vehicles[i]);
+            found = true;
+        }
+    }
+    if (!found) cout << "No vehicles found.\n";
+}
+
+// Search for vehicles by student / university ID
+// البحث عن مركبات بالرقم الجامعي
+void searchVehicleByOwnerId(Vehicle vehicles[], int vehicleCount) {
+    string id = readNonEmptyString("Enter student/university ID: ");
+    bool found = false;
+    for (int i = 0; i < vehicleCount; i++) {
+        if (vehicles[i].ownerId == id) {
             printVehicle(vehicles[i]);
             found = true;
         }
@@ -90,13 +105,15 @@ void showSearchMenu(Vehicle vehicles[], int vehicleCount, ParkingSession session
     while (true) {
         cout << "\n--- Search Menu ---\n"
              << "1. Vehicle by Plate   2. Vehicle by Owner\n"
-             << "3. Sessions by Plate  4. Session by ID   5. Sessions by Space  0. Back\n";
-        int c = readInt("Choice: ", 0, 5);
+             << "3. Sessions by Plate  4. Session by ID   5. Sessions by Space\n"
+             << "6. Vehicle by Student/University ID   0. Back\n";
+        int c = readInt("Choice: ", 0, 6);
         if (c == 0) break;
         else if (c == 1) searchVehicleByPlate(vehicles, vehicleCount);
         else if (c == 2) searchVehicleByOwner(vehicles, vehicleCount);
         else if (c == 3) searchSessionsByPlate(sessions, sessionCount);
         else if (c == 4) searchSessionById(sessions, sessionCount);
         else if (c == 5) searchSessionsBySpace(sessions, sessionCount);
+        else if (c == 6) searchVehicleByOwnerId(vehicles, vehicleCount);
     }
 }

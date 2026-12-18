@@ -62,10 +62,11 @@ void estimateFee(ParkingSession sessions[], int sCount, Vehicle vehicles[], int 
     ParkingSession temp = sessions[sIndex];
     temp.exitTime = now;
 
-    double fee = calculateFee(temp, vehicles[vIndex].type);
+    double fee = calculateFeeForUser(temp, vehicles[vIndex].type, vehicles[vIndex].userType);
     long minutes = temp.exitTime - temp.entryTime;
 
-    cout << "Space: " << temp.spaceNumber << " | Type: " << vehicles[vIndex].type << "\n";
+    cout << "Space: " << temp.spaceNumber << " | Type: " << vehicles[vIndex].type
+         << " | User: " << vehicles[vIndex].userType << "\n";
     cout << "Parked for: " << minutes << " minute(s)\n";
     cout << "Current fee: " << fee << " SAR\n";
 }
@@ -83,8 +84,10 @@ void spacesMenu(ParkingSpace spaces[], int& spCount,
         cout << "3. Delete parking space\n";
         cout << "4. Show available spaces\n";
         cout << "5. Show all spaces\n";
+        cout << "6. Show occupied spaces\n";
+        cout << "7. Search parking space\n";
         cout << "0. Back\n";
-        choice = readInt("Choice: ", 0, 5);
+        choice = readInt("Choice: ", 0, 7);
 
         if (choice == 1) {
             addParkingSpace(spaces, spCount);
@@ -96,6 +99,10 @@ void spacesMenu(ParkingSpace spaces[], int& spCount,
             showAvailableSpaces(spaces, spCount);
         } else if (choice == 5) {
             showAllSpaces(spaces, spCount);
+        } else if (choice == 6) {
+            showOccupiedSpaces(spaces, spCount);
+        } else if (choice == 7) {
+            searchParkingSpace(spaces, spCount);
         }
 
         // Save after every change
@@ -215,7 +222,7 @@ int main() {
     loadVehicles(vehicles, vCount);
     loadSessions(sessions, sCount);
 
-    cout << "=== Smart Parking Management System ===\n";
+    cout << "=== Smart Campus Parking Management System ===\n";
 
     int choice;
     do {

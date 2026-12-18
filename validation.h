@@ -32,4 +32,12 @@ bool isValidPhone(string phone);
 // اختيار نوع المركبة من القائمة
 string readVehicleType();
 
+// Validate student / university ID (6 to 10 digits)
+// التحقق من الرقم الجامعي أو رقم الهوية (من 6 إلى 10 أرقام)
+bool isValidOwnerId(string id);
+
+// Select user category (Student / Staff / Visitor)
+// اختيار فئة المستخدم (طالبة / موظفة / زائرة)
+string readUserType();
+
 #endif

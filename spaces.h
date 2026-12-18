@@ -23,6 +23,14 @@ void deleteParkingSpace(ParkingSpace spaces[], int& count);
 // عرض المواقف المتاحة فقط
 void showAvailableSpaces(ParkingSpace spaces[], int count);
 
+// Show the occupied parking spaces (Ziyed)
+// عرض المواقف المشغولة
+void showOccupiedSpaces(ParkingSpace spaces[], int count);
+
+// Search for a parking space by number, floor, type or status (Ziyed)
+// البحث عن موقف برقمه أو الدور أو النوع أو الحالة
+void searchParkingSpace(ParkingSpace spaces[], int count);
+
 // Show all parking spaces (Ziyed)
 // عرض جميع المواقف
 void showAllSpaces(ParkingSpace spaces[], int count);

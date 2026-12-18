@@ -120,11 +120,15 @@ void updateSession(ParkingSession sessions[], int sCount, Vehicle vehicles[], in
 
     // calculate the fee again using the vehicle type
     string type = "Car";
+    string userType = "Visitor";
     int vIndex = findVehicleIndex(vehicles, vCount, sessions[index].plateNumber);
     if (vIndex != -1)
+    {
         type = vehicles[vIndex].type;
+        userType = vehicles[vIndex].userType;
+    }
 
-    sessions[index].fee = calculateFee(sessions[index], type);
+    sessions[index].fee = calculateFeeForUser(sessions[index], type, userType);
     cout << "Session updated:" << endl;
     showSession(sessions[index]);
 }

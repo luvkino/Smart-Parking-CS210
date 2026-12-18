@@ -11,6 +11,10 @@ void searchVehicleByPlate(Vehicle vehicles[], int vehicleCount);
 // البحث عن مركبات باسم المالك
 void searchVehicleByOwner(Vehicle vehicles[], int vehicleCount);
 
+// Search for vehicles by student / university ID
+// البحث عن مركبات بالرقم الجامعي
+void searchVehicleByOwnerId(Vehicle vehicles[], int vehicleCount);
+
 // Search for parking sessions by plate number
 // البحث عن جلسات الوقوف برقم اللوحة
 void searchSessionsByPlate(ParkingSession sessions[], int sessionCount);
