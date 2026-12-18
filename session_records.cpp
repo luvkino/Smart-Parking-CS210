@@ -96,7 +96,7 @@ void updateSession(ParkingSession sessions[], int sCount, Vehicle vehicles[], in
 
     if (choice == 1)
     {
-        sessions[index].spaceNumber = readInt("New space number: ", 1, 99999);
+        sessions[index].spaceNumber = readInt("New space number: ", 1, MAX_SPACES);
     }
     else if (choice == 2)
     {
